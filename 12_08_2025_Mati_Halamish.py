@@ -26,6 +26,13 @@ def q2():
     Q2C()
 
 def turn(matrix, i,j ,side):
+    """
+    Rotate a 2x2 block in the matrix either clockwise or counter-clockwise.
+    :param matrix: The matrix containing the block.
+    :param i: Row index of the top-left corner of the block.
+    :param j: Column index of the top-left corner of the block.
+    :param side: "right" for clockwise, "left" for counter-clockwise.
+    """
     if side == "right": 
         temp = matrix[i][j]
         matrix[i][j] = matrix[i+1][j]
@@ -41,6 +48,11 @@ def turn(matrix, i,j ,side):
 
 
 def rotate_pattern(matrix):
+    """
+    Rotate 2x2 blocks in the matrix based on their position.
+    Blocks at even row and column indices are rotated clockwise,
+    while blocks at odd row and column indices are rotated counter-clockwise.
+    """
     rows = len(matrix)
     cols = len(matrix[0])
     
@@ -57,6 +69,12 @@ def rotate_pattern(matrix):
 
 
 def swap_blocks(matrix, block_size=4, sub_size=2):
+    """
+    Swap 2x2 submatrices within 4x4 blocks in the matrix.
+    Each 4x4 block is divided into four 2x2 submatrices, and the top-left
+    and bottom-right submatrices are swapped, as well as the top-right
+    and bottom-left submatrices.
+    """
     n = len(matrix)
     m = len(matrix[0])
     
@@ -116,7 +134,6 @@ def Q2A():
 
 def Q2B():
     matrix = initQ2(SIZE)
-    # print_matrix(matrix)
     for i in range(SIZE):
         for j in range(SIZE):
             if matrix[i][j] == 89:
@@ -132,7 +149,7 @@ def Q2C(line =7):
             if matrix[line][i] > max:
                 max = matrix[line][i]
     
-    if max == 0:
+    if max == 0: # no number was found
         print ("didnt found a number devideed by 7")
     else:
         print (max)
@@ -163,6 +180,9 @@ class Product:
 
 
 #********** Q4 ********** 
+#in order tp get a new data set change the get data function to match the format. 
+# i didnt want to do it with input commend so i just inserted the data directly.
+
 money = 80000
 
 paintingsList = []
@@ -238,7 +258,16 @@ def bestPaintings(paintingList, moneyLeft, i=0):
         with_current = [current] + bestPaintings(paintingList, moneyLeft - current.get_price(), i + 1)
 
     # Compare total people count in both options:
-    if sum(p.get_people() for p in with_current) > sum(p.get_people() for p in without_current):
+
+    if sum(p.get_people() for p in with_current) == sum(p.get_people() for p in without_current):
+        # If they are equal, prefer the one cost less money
+        if sum(p.get_price() for p in with_current) < sum(p.get_price() for p in without_current):
+            return with_current
+        else:
+            return without_current
+
+    # If one option has more people, return that one
+    elif sum(p.get_people() for p in with_current) > sum(p.get_people() for p in without_current):
         return with_current
     else:
         return without_current
@@ -251,14 +280,16 @@ def initQ4():
     global paintingsList, best_paintings
     paintingsList = getPaintingList()
     best_paintings = bestPaintings(paintingsList, money)
+
+
 def Q4A():
-    print(len(best_paintings))
+    x = (len(best_paintings))
+    print (f"number of paintings: {x}")
 def Q4B():
-    numPeople = sum(p.get_people() for p in best_paintings)  # count people of selected paintings
+    numPeople = sum(p.get_people() for p in paintingsList)  # count people of selected paintings
     print(numPeople)
    
 
-    
 def Q4c():
     totalPrice = 0
     for p in best_paintings:
@@ -267,8 +298,4 @@ def Q4c():
 
 
 
-
-
-q1()
-q2()
 q4()
